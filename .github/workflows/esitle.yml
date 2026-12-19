@@ -1,0 +1,29 @@
+name: Siteyi esitle
+# bliesnd-eng/ilac-sayim deposundaki site dosyalarini buraya kopyalar.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  esitle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dosyalari indir
+        run: |
+          set -e
+          for f in index.html ilaclar.json; do
+            curl -fsSL "https://raw.githubusercontent.com/bliesnd-eng/ilac-sayim/main/$f" -o "$f.yeni"
+            mv "$f.yeni" "$f"
+          done
+      - name: Degisiklik varsa kaydet
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Site guncellendi"
+            git push
+          fi
