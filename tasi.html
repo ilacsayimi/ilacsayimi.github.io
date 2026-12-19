@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İlaç Sayımı</title>
+<style>body{font-family:system-ui,sans-serif;background:#c8102e;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center}</style>
+</head>
+<body>
+<p id="m">Veriler yeni adrese taşınıyor…</p>
+<script>
+// Eski adresten (bliesnd-eng.github.io/ilac-sayim) gelen verileri bu siteye yazar.
+(function () {
+  var bitti = function () { location.replace('./') }
+  var h = location.hash
+  history.replaceState(null, '', location.pathname)
+  if (!/^#[dj]=/.test(h)) return bitti()
+  var dolu = function () {
+    try {
+      var l = JSON.parse(localStorage.getItem('ilacSayim.lic.v2') || 'null')
+      if (l && l.pw) return true
+      var b = JSON.parse(localStorage.getItem('ilacSayim.batches.v1') || 'null')
+      if (b && JSON.stringify(b).length > 50) return true
+    } catch (e) {}
+    return false
+  }
+  if (dolu()) return bitti()
+  var s = h.slice(3).replace(/-/g, '+').replace(/_/g, '/')
+  var bin = atob(s), u8 = new Uint8Array(bin.length)
+  for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i)
+  var yaz = function (txt) {
+    var d = JSON.parse(txt)
+    for (var j = localStorage.length - 1; j >= 0; j--) {
+      var k = localStorage.key(j)
+      if (k && k.indexOf('ilacSayim.') === 0) localStorage.removeItem(k)
+    }
+    for (var key in d) if (key.indexOf('ilacSayim.') === 0 && typeof d[key] === 'string') localStorage.setItem(key, d[key])
+    bitti()
+  }
+  try {
+    if (h[1] === 'j') return yaz(new TextDecoder().decode(u8))
+    new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()
+      .then(yaz).catch(bitti)
+  } catch (e) { bitti() }
+})()
+</script>
+</body>
+</html>
