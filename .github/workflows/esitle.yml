@@ -14,7 +14,7 @@ jobs:
       - name: Dosyalari indir
         run: |
           set -e
-          for f in index.html ilaclar.json; do
+          for f in index.html ilaclar.json ac.html; do
             curl -fsSL "https://raw.githubusercontent.com/bliesnd-eng/ilac-sayim/main/$f" -o "$f.yeni"
             mv "$f.yeni" "$f"
           done

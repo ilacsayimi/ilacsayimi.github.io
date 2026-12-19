@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "tr.ilacsayim",
+    "sha256_cert_fingerprints": ["5D:DF:A8:C8:3B:B6:7D:1A:77:3B:8E:BC:FA:F8:CC:02:D2:11:FB:3C:EA:D2:80:F3:F4:02:5C:5B:42:91:47:B0"]
+  }
+}]
