@@ -18,6 +18,10 @@ jobs:
             curl -fsSL "https://raw.githubusercontent.com/bliesnd-eng/ilac-sayim/main/$f" -o "$f.yeni"
             mv "$f.yeni" "$f"
           done
+          # Bu dosyalar kaynakta yoksa esitleme durmasin
+          for f in sw.js geri-cekme.json; do
+            if curl -fsSL "https://raw.githubusercontent.com/bliesnd-eng/ilac-sayim/main/$f" -o "$f.yeni"; then mv "$f.yeni" "$f"; else rm -f "$f.yeni"; fi
+          done
       - name: Degisiklik varsa kaydet
         run: |
           if [ -n "$(git status --porcelain)" ]; then
